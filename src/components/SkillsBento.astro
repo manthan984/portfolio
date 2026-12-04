@@ -1,0 +1,88 @@
+---
+import { SKILL_GROUPS } from '../data/portfolio';
+---
+
+<section id="stack" class="border-b border-[#E5E7EB]/80 bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="mb-10 flex items-baseline justify-between gap-4">
+      <h2 class="heading-editorial text-4xl sm:text-5xl">Technical Stack</h2>
+      <span class="font-mono text-xs uppercase tracking-widest text-[#6B7280]">
+        Core Capabilities
+      </span>
+    </div>
+
+    <!-- 5-Card Pastel Bento Grid -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
+      {
+        SKILL_GROUPS.map((group) => (
+          <div
+            style={`background-color: ${group.color};`}
+            class:list={[
+              'bento-card flex flex-col justify-between rounded-2xl p-6 text-[#0A0A0A]',
+              group.tall && 'md:col-start-3 md:row-span-2 md:row-start-1',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-bold tracking-tight text-[#0A0A0A]">{group.title}</h3>
+                <span
+                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white/55 text-[#0A0A0A]"
+                  aria-hidden="true"
+                >
+                  {group.icon === 'code' && (
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                  )}
+                  {group.icon === 'server' && (
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                      <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                      <line x1="6" x2="6.01" y1="6" y2="6" />
+                      <line x1="6" x2="6.01" y1="18" y2="18" />
+                    </svg>
+                  )}
+                  {group.icon === 'brain' && (
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+                      <path d="M12 18v-5" />
+                    </svg>
+                  )}
+                  {group.icon === 'sigma' && (
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 7V4H6l6 8-6 8h12v-3" />
+                    </svg>
+                  )}
+                  {group.icon === 'cpu' && (
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="16" height="16" x="4" y="4" rx="2" />
+                      <rect width="6" height="6" x="9" y="9" rx="1" />
+                      <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <li class="rounded-lg border border-black/10 bg-white/65 px-2.5 py-1 font-mono text-xs font-medium text-[#0A0A0A]">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {group.tall && (
+              <p class="mt-6 border-t border-black/10 pt-4 font-mono text-[11px] font-medium text-[#0A0A0A]/75">
+                Primary Domain · Model Tooling, ETL &amp; Applied ML
+              </p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

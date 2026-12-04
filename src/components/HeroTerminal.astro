@@ -1,0 +1,411 @@
+---
+import { PROFILE, TERMINAL_COMMANDS } from '../data/portfolio';
+---
+
+<section id="home" class="relative overflow-hidden border-b border-[#E5E7EB]/70 bg-white">
+  <!-- Faint CSS Perspective Grid -->
+  <div class="hero-perspective-wrap" aria-hidden="true">
+    <div class="hero-perspective-grid"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-5xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
+    <!-- Editorial Header (clean, no floating stickers) -->
+    <div class="max-w-3xl">
+      <h1 class="heading-editorial text-5xl tracking-tight text-[#0A0A0A] sm:text-7xl">
+        {PROFILE.name}
+      </h1>
+      <p class="mt-1.5 text-sm font-medium tracking-[0.18em] text-[#6B7280] sm:text-base">
+        {PROFILE.devanagari}
+      </p>
+
+      <p class="mt-6 text-lg leading-relaxed text-[#0A0A0A] sm:text-[22px] sm:leading-[1.45]">
+        <em>{PROFILE.headline}</em>
+      </p>
+
+      <p class="mt-3 font-mono text-xs font-medium tracking-wide text-[#6B7280] sm:text-sm">
+        {PROFILE.subline}
+      </p>
+    </div>
+
+    <!-- Interactive Light-Mode macOS Terminal Window -->
+    <div class="mt-10 sm:mt-12">
+      <div
+        id="hero-terminal-shell"
+        class="overflow-hidden rounded-xl border border-[#18181B] bg-white shadow-[4px_4px_0px_#D4D4D8]"
+      >
+        <!-- macOS Light Title Bar -->
+        <div
+          class="flex items-center justify-between border-b border-[#E5E7EB] bg-[#FAFAFA] px-4 py-2.5"
+        >
+          <div class="flex items-center gap-2" aria-hidden="true">
+            <span class="h-3 w-3 rounded-full bg-[#FF5F56] ring-1 ring-black/10"></span>
+            <span class="h-3 w-3 rounded-full bg-[#FFBD2E] ring-1 ring-black/10"></span>
+            <span class="h-3 w-3 rounded-full bg-[#27C93F] ring-1 ring-black/10"></span>
+          </div>
+          <span class="font-mono text-xs font-medium text-[#6B7280]">Terminal</span>
+          <span class="font-mono text-[11px] text-[#6B7280]/80">zsh · 80×24</span>
+        </div>
+
+        <!-- Terminal Body -->
+        <div
+          id="terminal-output"
+          class="terminal-scroll max-h-72 min-h-[14rem] overflow-y-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed text-[#0A0A0A] sm:max-h-80 sm:px-5 sm:text-[13px]"
+          aria-live="polite"
+        >
+          <!-- Pre-loaded Welcome Message -->
+          <div class="mb-3 space-y-1 text-[#0A0A0A]">
+            <div class="flex flex-wrap items-center gap-x-2">
+              <span class="font-semibold text-[#16A34A]">manthan@arch:~$</span>
+              <span class="font-medium text-[#D97706]">cat welcome.txt</span>
+            </div>
+            <div class="pl-0 text-[#374151] sm:pl-2">
+              <p>
+                <span class="font-semibold text-[#0A0A0A]">Manthan</span> — B.Tech CSE Undergraduate
+                @ HNBGU (2024–28) · Targeting <span class="font-semibold text-[#0A0A0A]">AI/ML & Data Science</span>
+              </p>
+              <p class="mt-1 text-[#6B7280]">
+                Proof-of-work shell ready. Type <span class="text-[#D97706]">help</span>, press
+                <span class="text-[#0A0A0A]">↑/↓</span> for history, or tap a command chip below.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Input Prompt -->
+        <form
+          id="terminal-form"
+          class="flex items-center gap-2 border-t border-[#F4F4F5] bg-[#FAFAFA]/60 px-4 py-2.5 font-mono text-[12.5px] sm:px-5 sm:text-[13px]"
+          autocomplete="off"
+        >
+          <label for="terminal-input" class="shrink-0 font-semibold text-[#16A34A]">
+            manthan@arch:~$
+          </label>
+          <input
+            id="terminal-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Terminal command input"
+            placeholder="type a command (e.g. projects, skills, whoami)..."
+            class="w-full min-w-0 bg-transparent font-mono text-[#D97706] placeholder:text-[#9CA3AF] focus:outline-none"
+          />
+        </form>
+      </div>
+
+      <!-- Clickable Quick-Command Chips -->
+      <div class="mt-3.5 flex flex-wrap items-center gap-2" aria-label="Quick terminal commands">
+        <span class="mr-1 font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+          Quick run:
+        </span>
+        {
+          TERMINAL_COMMANDS.map((cmd) => (
+            <button
+              type="button"
+              data-term-cmd={cmd}
+              class="cursor-pointer rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 font-mono text-xs font-medium text-[#0A0A0A] shadow-[1px_1px_0px_#E5E7EB] transition-all hover:-translate-y-0.5 hover:border-[#18181B] hover:bg-[#FAFAFA] active:translate-y-0"
+            >
+              {cmd}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initHeroTerminal(): void {
+    const shell = document.getElementById('hero-terminal-shell');
+    const output = document.getElementById('terminal-output');
+    const form = document.getElementById('terminal-form') as HTMLFormElement | null;
+    const input = document.getElementById('terminal-input') as HTMLInputElement | null;
+    if (!shell || !output || !form || !input) return;
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const history: string[] = [];
+    let historyIndex = -1;
+
+    const knownCommands = [
+      'whoami',
+      'projects',
+      'skills',
+      'experience',
+      'certs',
+      'contact',
+      'help',
+      'clear',
+      'resume',
+      'ls',
+    ];
+
+    const addLine = (parent: HTMLElement, text: string, className = 'text-[#374151]') => {
+      const p = document.createElement('p');
+      p.className = className;
+      p.textContent = text;
+      parent.appendChild(p);
+    };
+
+    const addLinkLine = (
+      parent: HTMLElement,
+      prefix: string,
+      label: string,
+      href: string,
+    ) => {
+      const p = document.createElement('p');
+      p.className = 'text-[#374151]';
+      const span = document.createElement('span');
+      span.textContent = prefix;
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]';
+      a.textContent = label;
+      p.appendChild(span);
+      p.appendChild(a);
+      parent.appendChild(p);
+    };
+
+    const appendEntry = (rawCmd: string, renderFn: (body: HTMLElement) => void) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mb-3 space-y-1';
+
+      const cmdRow = document.createElement('div');
+      cmdRow.className = 'flex flex-wrap items-center gap-x-2';
+
+      const promptSpan = document.createElement('span');
+      promptSpan.className = 'font-semibold text-[#16A34A]';
+      promptSpan.textContent = 'manthan@arch:~$';
+
+      const cmdSpan = document.createElement('span');
+      cmdSpan.className = 'font-medium text-[#D97706]';
+      cmdSpan.textContent = rawCmd;
+
+      cmdRow.appendChild(promptSpan);
+      cmdRow.appendChild(cmdSpan);
+      wrapper.appendChild(cmdRow);
+
+      const body = document.createElement('div');
+      body.className = 'space-y-1 pl-0 sm:pl-2';
+      renderFn(body);
+      wrapper.appendChild(body);
+
+      output.appendChild(wrapper);
+      output.scrollTop = output.scrollHeight;
+    };
+
+    const runCommand = (rawInput: string) => {
+      const trimmed = rawInput.trim();
+      if (!trimmed) return;
+
+      const cmd = trimmed.toLowerCase();
+      if (history[history.length - 1] !== trimmed) {
+        history.push(trimmed);
+      }
+      historyIndex = history.length;
+
+      if (cmd === 'clear') {
+        output.replaceChildren();
+        return;
+      }
+
+      appendEntry(trimmed, (body) => {
+        switch (cmd) {
+          case 'help':
+          case 'ls': {
+            addLine(
+              body,
+              'Available commands: whoami, projects, skills, experience, certs, contact, resume, clear',
+              'text-[#0A0A0A]',
+            );
+            addLine(
+              body,
+              'Tip: Use ↑ / ↓ arrows for command history or Tab for autocomplete.',
+              'text-[#6B7280]',
+            );
+            break;
+          }
+          case 'whoami': {
+            addLine(body, 'Manthan (मंथन) — B.Tech CSE @ HNBGU (2024–28)', 'font-semibold text-[#0A0A0A]');
+            addLine(
+              body,
+              'Focus: AI/ML engineering, memory-constrained data pipelines, and algorithmic systems.',
+            );
+            addLine(
+              body,
+              'Status: Open to AI/ML & Data Roles · Environment: Arch Linux (BTRFS)',
+              'text-[#16A34A]',
+            );
+            break;
+          }
+          case 'projects': {
+            addLine(body, '5 Shipped Systems:', 'font-semibold text-[#0A0A0A]');
+            addLinkLine(
+              body,
+              '1. model-bench-cli — 468+ LLMs, 59+ providers, offline SQLite3 Pareto engine → ',
+              'github.com/manthan984/model-bench-cli',
+              'https://github.com/manthan984/model-bench-cli',
+            );
+            addLinkLine(
+              body,
+              '2. NYC Trip Data Analytics — 21.9M rows, RAM cut 2.10 GB → 380 MB (81.9%) → ',
+              'github.com/manthan984/Trip-Data-Analysis',
+              'https://github.com/manthan984/Trip-Data-Analysis',
+            );
+            addLinkLine(
+              body,
+              '3. Algorithmic Chess Engine — C++ state-space search, 15,000+ pos/sec → ',
+              'github.com/manthan984/chess-game-in-cpp',
+              'https://github.com/manthan984/chess-game-in-cpp',
+            );
+            addLinkLine(
+              body,
+              '4. LeetCode Guru — 3,500+ problems, rule-based recommendations → ',
+              'leetcodeguru.manthank.me',
+              'https://leetcodeguru.manthank.me',
+            );
+            addLinkLine(
+              body,
+              '5. YouTube Live Chat Compressor — Published Chrome Extension (×N grouping) → ',
+              'Chrome Web Store',
+              'https://chromewebstore.google.com/detail/youtube-live-chat-compres/blbjbpienoldnkikbgpepnacaeeabakm?authuser=0&hl=en-GB',
+            );
+            break;
+          }
+          case 'skills': {
+            addLine(body, 'Languages:   Python, C++, C, JavaScript (ES6+), TypeScript');
+            addLine(
+              body,
+              'AI/ML & DS:  PyTorch, scikit-learn, pandas, NumPy, Matplotlib, GDAL, LoFTR, State-Space Search',
+            );
+            addLine(
+              body,
+              'Backend/Sys: FastAPI, pybind11, GraphQL, REST APIs, PostgreSQL, Linux (Arch/BTRFS), Git',
+            );
+            addLine(body, 'Math for ML: Linear Algebra, Probability, Statistics, Algorithmic Mathematics');
+            addLine(body, 'Core CS:     DSA, Memory Management, DBMS, Graph Theory');
+            break;
+          }
+          case 'experience': {
+            addLine(
+              body,
+              "Leadership: Technical Head — Institution's Innovation Council (MoE & AICTE), HNBGU (Feb 2025 – Present)",
+              'text-[#0A0A0A]',
+            );
+            addLine(
+              body,
+              '  Co-managing university innovation programs, design thinking, IPR, and pre-incubation events.',
+            );
+            addLine(
+              body,
+              'Achievement: Semi-Finalist (Top 75 / 387 Teams) — Eat Right Youth Hackathon, Uttarakhand 2026',
+              'text-[#0A0A0A]',
+            );
+            addLine(
+              body,
+              '  Built Nutri-Scan (Govt. of Uttarakhand & GAIN) for healthier Himalayan regional food alternatives.',
+            );
+            break;
+          }
+          case 'certs':
+          case 'certifications':
+          case 'edu':
+          case 'education': {
+            addLine(
+              body,
+              'Education: B.Tech CSE — Hemvati Nandan Bahuguna Garhwal University (2024–28)',
+              'font-semibold text-[#0A0A0A]',
+            );
+            addLine(body, '• Data Structures & Algorithms using Python — NPTEL');
+            addLine(body, '• Create Machine Learning Models — Microsoft Learn (Aug 2026)');
+            addLine(body, '• Data Science Essentials with Python — Cisco Networking Academy');
+            addLine(body, '• Introduction to Large Language Models — Google Cloud');
+            break;
+          }
+          case 'contact': {
+            addLinkLine(
+              body,
+              'Email:    ',
+              'manthankumar984@gmail.com',
+              'mailto:manthankumar984@gmail.com',
+            );
+            addLinkLine(
+              body,
+              'GitHub:   ',
+              'https://github.com/manthan984',
+              'https://github.com/manthan984',
+            );
+            addLinkLine(
+              body,
+              'LinkedIn: ',
+              'https://linkedin.com/in/manthan984',
+              'https://linkedin.com/in/manthan984',
+            );
+            addLinkLine(body, 'Domain:   ', 'https://manthank.me', 'https://manthank.me');
+            break;
+          }
+          case 'resume': {
+            addLinkLine(body, 'Resume PDF → ', '/Manthan_Resume.pdf', '/Manthan_Resume.pdf');
+            break;
+          }
+          default: {
+            addLine(
+              body,
+              `zsh: command not found: ${trimmed}. Type 'help' to list available commands.`,
+              'text-[#DC2626]',
+            );
+          }
+        }
+      });
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCommand(input.value);
+      input.value = '';
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (history.length === 0) return;
+        historyIndex = Math.max(0, historyIndex - 1);
+        input.value = history[historyIndex] ?? '';
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (history.length === 0) return;
+        historyIndex = Math.min(history.length, historyIndex + 1);
+        input.value = historyIndex >= history.length ? '' : (history[historyIndex] ?? '');
+      } else if (e.key === 'Tab') {
+        const val = input.value.trim().toLowerCase();
+        if (!val) return;
+        const match = knownCommands.find((c) => c.startsWith(val));
+        if (match) {
+          e.preventDefault();
+          input.value = match;
+        }
+      }
+    });
+
+    shell.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a, button')) return;
+      input.focus();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-term-cmd]').forEach((chip) => {
+      if (chip.dataset.bound === 'true') return;
+      chip.dataset.bound = 'true';
+      chip.addEventListener('click', () => {
+        const cmd = chip.dataset.termCmd;
+        if (!cmd) return;
+        runCommand(cmd);
+        input.focus();
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHeroTerminal);
+</script>

@@ -1,0 +1,98 @@
+---
+import { EXPERIENCE } from '../data/portfolio';
+---
+
+<section id="experience" class="bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="mb-10 flex items-baseline justify-between gap-4">
+      <h2 class="heading-editorial text-4xl sm:text-5xl">Experience &amp; Credentials</h2>
+      <span class="font-mono text-xs uppercase tracking-widest text-[#6B7280]">
+        Track Record
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <!-- Card 1: Leadership -->
+      <article class="dark-textured-card flex flex-col justify-between rounded-2xl p-6 text-white">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-300">
+              {EXPERIENCE.leadership.badge}
+            </span>
+            <span class="font-mono text-xs text-zinc-400">{EXPERIENCE.leadership.duration}</span>
+          </div>
+
+          <h3 class="mt-5 text-lg font-semibold leading-snug text-white">
+            {EXPERIENCE.leadership.role}
+          </h3>
+
+          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+            {EXPERIENCE.leadership.detail}
+          </p>
+        </div>
+
+        <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-zinc-400">
+          Ministry of Education &amp; AICTE Initiative
+        </div>
+      </article>
+
+      <!-- Card 2: Hackathon Achievement -->
+      <article class="dark-textured-card flex flex-col justify-between rounded-2xl p-6 text-white">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-amber-300">
+              {EXPERIENCE.achievement.badge}
+            </span>
+            <span class="font-mono text-xs text-zinc-400">2026</span>
+          </div>
+
+          <h3 class="mt-5 text-lg font-semibold leading-snug text-white">
+            {EXPERIENCE.achievement.title}
+          </h3>
+
+          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+            Designed <em class="font-medium text-white">Nutri-Scan</em>, a platform that
+            algorithmically promotes healthier regional Himalayan alternatives to packaged foods.
+          </p>
+        </div>
+
+        <div class="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-zinc-400">
+          {EXPERIENCE.achievement.org}
+        </div>
+      </article>
+
+      <!-- Card 3: Education & Certifications -->
+      <article class="dark-textured-card flex flex-col justify-between rounded-2xl p-6 text-white">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-300">
+              {EXPERIENCE.education.badge}
+            </span>
+            <span class="font-mono text-xs text-zinc-400">{EXPERIENCE.education.duration}</span>
+          </div>
+
+          <h3 class="mt-5 text-lg font-semibold leading-snug text-white">
+            {EXPERIENCE.education.degree}
+          </h3>
+          <p class="mt-1 text-xs font-medium text-zinc-400">
+            {EXPERIENCE.education.institution}
+          </p>
+
+          <ul class="mt-4 space-y-2.5 border-t border-white/10 pt-4">
+            {
+              EXPERIENCE.education.certifications.map((cert) => (
+                <li class="text-xs leading-relaxed text-zinc-300">
+                  <span class="font-medium text-white">{cert.name}</span>
+                  <span class="block font-mono text-[11px] text-zinc-400">
+                    {cert.issuer}
+                    {cert.date ? ` · ${cert.date}` : ''}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

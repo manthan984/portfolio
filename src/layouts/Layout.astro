@@ -1,0 +1,136 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Manthan — AI/ML & Data Science Portfolio | manthank.me',
+  description = 'Computer Science undergraduate building AI/ML tooling, memory-efficient data pipelines, and algorithmic systems. B.Tech CSE at HNBGU.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Manthan" />
+    <link rel="canonical" href="https://manthank.me/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manthank.me/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <ClientRouter />
+  </head>
+  <body class="bg-white text-[#0A0A0A] antialiased selection:bg-[#BAE6FD] selection:text-[#0A0A0A]">
+    <slot />
+
+    <script>
+      // Lightweight client-side utilities: one-click email copy + live IST clock
+      function initPortfolioUtilities(): void {
+        // 1. Live IST Clock (Asia/Kolkata)
+        const clockEl = document.getElementById('ist-clock');
+        const istFormatter = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        });
+
+        const updateClock = () => {
+          if (clockEl) {
+            clockEl.textContent = `${istFormatter.format(new Date())} IST`;
+          }
+        };
+
+        updateClock();
+        const existingTimer = window.__istClockTimer;
+        if (existingTimer) {
+          window.clearInterval(existingTimer);
+        }
+        window.__istClockTimer = window.setInterval(updateClock, 1000);
+
+        // 2. One-click email copy buttons (TopBar + Footer)
+        const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+        copyButtons.forEach((btn) => {
+          if (btn.dataset.bound === 'true') return;
+          btn.dataset.bound = 'true';
+
+          btn.addEventListener('click', async () => {
+            const email = btn.dataset.copyEmail ?? 'manthankumar984@gmail.com';
+            const tooltip =
+              btn.querySelector<HTMLElement>('[data-copy-tooltip]') ??
+              btn.parentElement?.querySelector<HTMLElement>('[data-copy-tooltip]');
+            const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+
+            try {
+              if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(email);
+              }
+            } catch {
+              // Clipboard API unavailable in restricted contexts
+            }
+
+            if (tooltip) {
+              tooltip.classList.remove('opacity-0', 'translate-y-1', 'pointer-events-none');
+              tooltip.classList.add('opacity-100', 'translate-y-0');
+            }
+            if (label) {
+              const original = label.dataset.original ?? label.textContent ?? email;
+              label.dataset.original = original;
+              label.textContent = 'Copied!';
+            }
+
+            window.setTimeout(() => {
+              if (tooltip) {
+                tooltip.classList.add('opacity-0', 'translate-y-1', 'pointer-events-none');
+                tooltip.classList.remove('opacity-100', 'translate-y-0');
+              }
+              if (label && label.dataset.original) {
+                label.textContent = label.dataset.original;
+              }
+            }, 1800);
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initPortfolioUtilities);
+      document.addEventListener('astro:before-swap', () => {
+        if (window.__istClockTimer) {
+          window.clearInterval(window.__istClockTimer);
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<footer class="border-t border-[#E5E7EB] bg-white pb-28 pt-10 sm:pb-32">
+  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
+    <div class="space-y-1">
+      <p class="font-mono text-xs text-[#6B7280]">
+        &copy; 2026 Manthan &middot; {PROFILE.domain}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="relative">
+        <button
+          type="button"
+          data-copy-email={PROFILE.email}
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-1.5 font-mono text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#18181B] hover:bg-white"
+        >
+          <span data-copy-label>{PROFILE.email}</span>
+          <svg
+            class="h-3.5 w-3.5 text-[#6B7280]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+        <span
+          data-copy-tooltip
+          role="status"
+          aria-live="polite"
+          class="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-[#0A0A0A] px-2 py-1 font-mono text-[11px] font-medium text-white opacity-0 shadow-md transition-all duration-150"
+        >
+          Copied
+        </span>
+      </div>
+
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs font-medium text-[#0A0A0A] underline-offset-4 hover:text-[#2563EB] hover:underline"
+      >
+        GitHub
+      </a>
+      <a
+        href={PROFILE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs font-medium text-[#0A0A0A] underline-offset-4 hover:text-[#2563EB] hover:underline"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</footer>
