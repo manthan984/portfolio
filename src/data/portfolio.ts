@@ -24,6 +24,8 @@ export interface Certification {
   name: string;
   issuer: string;
   date?: string;
+  url: string;
+  kind: 'pdf' | 'badge';
 }
 
 export const PROFILE = {
@@ -181,7 +183,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     color: '#C7D2FE',
     borderColor: '#A5B4FC',
     icon: 'server',
-    items: ['FastAPI', 'pybind11', 'GraphQL', 'REST APIs', 'PostgreSQL', 'Linux (Arch/BTRFS)', 'Git'],
+    items: ['FastAPI', 'pybind11', 'GraphQL', 'REST APIs', 'PostgreSQL', 'Linux (Arch Linux/Btrfs)', 'Git'],
   },
   {
     id: 'ai-ml',
@@ -207,20 +209,41 @@ export const SKILL_GROUPS: SkillGroup[] = [
     color: '#F7F5C7',
     borderColor: '#FDE047',
     icon: 'sigma',
-    items: ['Linear Algebra', 'Probability', 'Statistics', 'Algorithmic Mathematics'],
+    items: [
+      'Linear Algebra',
+      'Probability',
+      'Statistics',
+      'Algorithmic Mathematics',
+      'Data Structures & Algorithms',
+    ],
+  },
+];
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: 'Data Structures & Algorithms using Python',
+    issuer: 'NPTEL',
+    url: '/certs/dsa-python-nptel.pdf',
+    kind: 'pdf',
   },
   {
-    id: 'core-cs',
-    title: 'Core CS',
-    color: '#F5A499',
-    borderColor: '#FDA4AF',
-    icon: 'cpu',
-    items: [
-      'Data Structures & Algorithms',
-      'Memory Management',
-      'Database Management Systems',
-      'Graph Theory',
-    ],
+    name: 'Create Machine Learning Models',
+    issuer: 'Microsoft Learn',
+    date: 'Aug 2026',
+    url: '/certs/ml-models-microsoft.pdf',
+    kind: 'pdf',
+  },
+  {
+    name: 'Data Science Essentials with Python',
+    issuer: 'Cisco Networking Academy',
+    url: '/certs/data-science-cisco.pdf',
+    kind: 'pdf',
+  },
+  {
+    name: 'Introduction to Large Language Models',
+    issuer: 'Google Cloud',
+    url: 'https://www.skills.google/public_profiles/c5fe9639-46b6-493e-8df7-70aa49e164da/badges/24905209',
+    kind: 'badge',
   },
 ];
 
@@ -232,24 +255,13 @@ export const EXPERIENCE = {
     detail:
       'Co-managing university-level innovation programs with faculty; coordinating student teams on design thinking, IPR, and pre-incubation events.',
   },
-  achievement: {
-    badge: 'Hackathon Achievement',
-    title: 'Semi-Finalist (Top 75 of 387 Teams) — Eat Right Youth Hackathon, Uttarakhand 2026',
-    org: 'Govt. of Uttarakhand & GAIN',
-    detail:
-      'Designed Nutri-Scan, a platform that algorithmically promotes healthier regional Himalayan alternatives to packaged foods.',
-  },
   education: {
-    badge: 'Education & Certifications',
+    badge: 'Education',
     degree: 'B.Tech in Computer Science & Engineering',
     institution: 'Hemvati Nandan Bahuguna Garhwal University (HNBGU)',
     duration: '2024–28',
-    certifications: [
-      { name: 'Data Structures & Algorithms using Python', issuer: 'NPTEL' },
-      { name: 'Create Machine Learning Models', issuer: 'Microsoft Learn', date: 'Aug 2026' },
-      { name: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy' },
-      { name: 'Introduction to Large Language Models', issuer: 'Google Cloud' },
-    ] satisfies Certification[],
+    coursework:
+      'Design & Analysis of Algorithms, Database Management Systems, Graph Theory, Linear Algebra, Probability & Statistics',
   },
 };
 

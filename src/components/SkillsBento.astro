@@ -11,7 +11,7 @@ import { SKILL_GROUPS } from '../data/portfolio';
       </span>
     </div>
 
-    <!-- 5-Card Pastel Bento Grid -->
+    <!-- 4-Card Pastel Bento Grid -->
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
       {
         SKILL_GROUPS.map((group) => (
@@ -20,6 +20,7 @@ import { SKILL_GROUPS } from '../data/portfolio';
             class:list={[
               'bento-card flex flex-col justify-between rounded-2xl p-6 text-[#0A0A0A]',
               group.tall && 'md:col-start-3 md:row-span-2 md:row-start-1',
+              group.id === 'math-ml' && 'md:col-span-2',
             ]}
           >
             <div>
